@@ -193,7 +193,7 @@ export function LmsCourseSearchTab({
                   </Text>
                 )}
               </View>
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }) => {
             return (

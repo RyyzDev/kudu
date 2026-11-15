@@ -69,7 +69,7 @@ export function KrsContent() {
               <Text className="text-white/70 text-xs">Total Diambil: <Text className="text-[#ffde59] font-black">{totalSks}</Text></Text>
             </View>
           </View>
-        ) : null
+        ) : undefined
       }
       renderItem={({ item }) => (
         <View className="rounded-xl border-2 border-black bg-white border-b-[5px] border-r-[5px] p-4">

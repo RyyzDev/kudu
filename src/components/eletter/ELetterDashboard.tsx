@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator,
-  FlatList, ScrollView, Linking,
+  FlatList, ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { ELetterSurat, ELetterDropdownOption } from '../../services/eletter/eletterService';
+import { ELetterPdfModal } from './ELetterPdfModal';
 
 interface Props {
   activeTab: 'list' | 'add';
@@ -29,6 +30,7 @@ export function ELetterDashboard({
   onSwitchTab, onSelectSurat, onSetTipe, onSubmit, onLogout,
 }: Props) {
   const router = useRouter();
+  const [selectedPdfSurat, setSelectedPdfSurat] = useState<ELetterSurat | null>(null);
 
   return (
     <SafeAreaView className="flex-1 bg-[#f4f4f0]">
@@ -112,7 +114,7 @@ export function ELetterDashboard({
                   </View>
                   {item.isSigned && item.printUrl && (
                     <TouchableOpacity
-                      onPress={() => Linking.openURL(item.printUrl!)}
+                      onPress={() => setSelectedPdfSurat(item)}
                       className="mt-3 flex-row items-center justify-center gap-2 bg-black py-2 rounded-lg"
                     >
                       <Feather name="printer" size={16} color="white" />
@@ -185,6 +187,12 @@ export function ELetterDashboard({
           )}
         </View>
       )}
+
+      <ELetterPdfModal
+        visible={!!selectedPdfSurat}
+        surat={selectedPdfSurat}
+        onClose={() => setSelectedPdfSurat(null)}
+      />
     </SafeAreaView>
   );
 }

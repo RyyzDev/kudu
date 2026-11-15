@@ -64,12 +64,13 @@ Aplikasi ini **tidak menggunakan backend atau server perantara**. Semua request 
 - **Keamanan Data Mutlak:** Privasi maksimal karena tidak ada server penengah yang memproses atau mengintip data pengguna.
 
 ## 🛠️ Stack Teknologi
-- **Framework**: React Native (Expo SDK 57) + Expo Router
+- **Framework**: React Native (Expo SDK 58, React 19.3, RN 0.88.1) + Expo Router
 - **Styling**: NativeWind (Tailwind CSS)
-- **Networking**: Axios (dengan custom Interceptors) & Native `fetch`
-- **Cookie Management**: `@react-native-cookies/cookies`
 - **Scraping Engine**: `cheerio`
+- **Networking & Bridge**: Axios + Persistent WebView Bridge (Layanan FST & LMS SSO)
+- **File & Media**: `expo-file-system`, `expo-sharing`, `expo-image-picker`
 - **Data Security**: `expo-secure-store`
+- **CI/CD & Builds**: Expo Application Services (EAS) + GitHub Actions automated workflow
 
 ---
 
@@ -82,8 +83,8 @@ Mengingat Kudu berinteraksi langsung dengan Portal Akademik dan SSO Kampus, apli
    Agar fitur *Silent Login* (pemulihan sesi) bisa berjalan, NIM dan Password disimpan secara diam-diam dan aman menggunakan **`expo-secure-store`**. Teknologi ini mengenkripsi data tersebut dan menyimpannya di brankas perangkat keras (*Android Keystore* atau *iOS Keychain*).
 3. **Pemulihan Sesi (Axios Interceptors):**
    Jika di tengah penggunaan aplikasi (misal saat membuka jadwal KRS) sesi akademik pengguna tiba-tiba mati, *Axios Interceptor* akan langsung mendeteksinya. Secara otomatis di balik layar, aplikasi mengambil kredensial dari brankas, melakukan *login* ulang, dan memuat data KRS tanpa memberikan jeda *error* kepada pengguna.
-4. **Isolasi Cookie:**
-   Semua *cookies* yang didapat dari web kampus diisolasi secara *Native* oleh OS, tidak terpapar di *Javascript global state*.
+4. **Isolasi Cookie & Sesi:**
+   Semua *cookies* dan sesi diamankan secara lokal di perangkat dan diisolasi per modul tanpa terpapar ke server pihak ketiga.
 
 ---
 
@@ -94,37 +95,82 @@ Mengingat Kudu berinteraksi langsung dengan Portal Akademik dan SSO Kampus, apli
 - **Kerahasiaan Mutlak (No Middleman):** Kudu pada dasarnya hanyalah sebuah *"Peramban Otomatis (Browser)"*. Kudu **TIDAK PERNAH** mengirimkan, menyadap, mencadangkan, atau merekam NIM, Password, maupun riwayat Akademik Anda ke server pihak ketiga mana pun milik pembuat aplikasi. Semua data Anda hanya bepergian dari HP Anda menuju Server Kampus (End-to-End).
 - **Penyimpanan Lokal:** Segala bentuk *cache* dan kredensial sepenuhnya diamankan secara lokal di dalam HP Anda. Jika Anda menekan tombol "Logout", menghapus data aplikasi, atau melakukan *Uninstall*, seluruh kredensial Anda akan musnah secara permanen dari perangkat.
 - **Open Source Transparency:** Kudu dibangun secara transparan (*open-source*), sehingga mahasiswa atau ahli IT kampus dapat melakukan audit secara mandiri pada kode jaringan aplikasi untuk memastikan tidak ada pencurian data di belakang layar.
-- **Izin Aplikasi Minimalis:** Kudu menjunjung tinggi prinsip keamanan *Zero-Trust*. Aplikasi Kudu **hanya membutuhkan izin akses INTERNET**. Kudu **tidak pernah meminta** dan tidak butuh izin untuk membaca media/file, melihat galeri, mendeteksi lokasi, atau menggunakan kamera/mikrofon Anda.
+- **Izin Aplikasi Minimalis:** Kudu menjunjung tinggi prinsip keamanan *Zero-Trust*. Izin galeri hanya diminta secara situasional saat Anda memilih foto untuk diunggah ke Layanan FST, dan akses internet digunakan murni untuk komunikasi langsung ke server kampus.
 
 ---
 
 ## 🚀 Panduan Pengembangan (Development)
 
-Kudu menggunakan *Native Modules* (`@react-native-cookies/cookies`). Oleh karena itu, Anda **tidak dapat** menjalankannya hanya menggunakan aplikasi "Expo Go" standar. Anda wajib mem-build klien pengembangan secara native.
+Aplikasi dibangun menggunakan Expo SDK 58 dengan arsitektur Hermes engine.
 
 ### Prasyarat
-- Node.js (Versi terbaru)
+- Node.js (v20+)
+- pnpm (direkomendasikan) atau npm
 - Android Studio / Emulator Android
-- Xcode / Simulator iOS (Khusus pengguna macOS)
 
 ### Langkah Instalasi Pengembangan
 ```bash
 # 1. Klon Repositori dan Install dependensi
-npm install
+pnpm install
 
 # 2. Jalankan Server Dev
 npx expo start -c
-
 ```
 
 ---
 
 ## 🔮 Rencana Pengembangan Selanjutnya (Roadmap)
 
-Kudu dirancang untuk terus berkembang menyesuaikan kebutuhan mahasiswa. Berikut adalah beberapa fitur dan proyeksi teknologi yang masuk dalam agenda pengembangan mendatang:
+Kudu dirancang untuk terus berkembang menyesuaikan kebutuhan mahasiswa. Berikut adalah beberapa fitur dan proyeksi teknologi dalam agenda pengembangan:
 
 *   **📖 Integrasi Web LMS:** *(Selesai di v1.1.0)* Integrasi native Moodle UIN Jakarta dengan Google SSO, ringkasan tugas & deadline, serta daftar mata kuliah.
-*   **🏛️ Integrasi Web Layanan FST:** Menghubungkan portal akademik umum dengan ekosistem sistem informasi/layanan khusus Fakultas Sains dan Teknologi (FST).
+*   **🏛️ Integrasi Web Layanan FST:** *(Selesai di v1.3.0)* Feed sosial media FST, filter Mengikuti/Untuk Anda, pembuatan postingan media galeri, komentar, like, pencarian civitas, dan halaman profil pengguna.
+*   **📄 Integrasi E-Letter PDF Viewer:** *(Selesai di v1.3.0)* Pratinjau langsung berkas surat PDF dan unduh ke penyimpanan lokal.
 *   **📱 Implementasi Widget Android:** Pengalaman akses cepat (*at-a-glance*) melalui Home Screen HP untuk melihat jadwal kuliah hari ini tanpa perlu membuka aplikasi.
 *   **🤖 Automasi Agentic AI untuk WAR KRS:** Pemanfaatan *agentic automation* pintar untuk membantu mahasiswa dalam proses pemilihan/pengambilan mata kuliah (KRS) dengan lebih presisi, efisien, dan otomatis.
-*   **🚀 Dan Masih Banyak Lagi...** Penyesuaian performa, fitur *caching* offline lanjutan, serta peningkatan pengalaman pengguna (*UX*) secara berkala.
+*   **🚀 Peningkatan Berkelanjutan:** Optimasi performa, caching cerdas, dan antarmuka Neobrutalisme yang responsif.
+
+---
+
+## 📝 Catatan Rilis & Changelog
+
+### [v1.3.0] - 2026-11-15
+#### Added
+- **Integrasi Penuh Layanan FST UIN Jakarta**:
+  - Arsitektur persistent background bridge WebView dengan penanganan Cloudflare Turnstile token clearance tanpa reload/unmount.
+  - Tab Sosial Media FST dengan segmented filter "Untuk Anda" (`/pages/sosmed`) dan "Mengikuti" (`/pages/sosmed?tab=following`).
+  - Halaman pembuatan postingan khusus (`src/app/layanan-fst-create.tsx`) dilengkapi pemilihan foto dari galeri (`expo-image-picker`), preview gambar, dan pengaturan visibilitas publik/internal.
+  - Halaman detail postingan/utasan (`src/app/layanan-fst-post.tsx`) dengan header Neobrutalisme ukuran sedang (`size="md"`), input komentar balasan, toggle like, dan share link.
+  - Halaman Profil Pengguna (`src/app/layanan-fst-user.tsx`) menampilkan foto profil, nama, handle, badge prodi/role, statistik (postingan, pengikut, mengikuti), toggle follow/unfollow, serta daftar postingan publik.
+  - Integrasi navigasi profil dari hasil pencarian modal (`LayananFstUserSearchModal`), card rekomendasi teman, dan tap avatar penulis utasan.
+  - Komponen `HyperlinkText` untuk mendeteksi teks URL `https://` secara otomatis dan membuka browser eksternal ketika diklik.
+  - Komponen `PoliceLineOverlay` dengan pita silang diagonal Neobrutalisme bertuliskan "SEGERA HADIR" pada tab Marketplace dan Chat.
+- **E-Letter PDF Viewer & Downloader**:
+  - Pratinjau berkas surat PDF secara native dalam aplikasi via `ELetterPdfModal`.
+  - Fitur simpan langsung berkas surat ke folder Downloads perangkat dan bagikan via `expo-sharing`.
+- **Infrastruktur & CI/CD**:
+  - Upgrade ke **Expo SDK 58.0.25**, React Native 0.88.1, React 19.3.0, dan Hermes JS Engine.
+  - Workflow GitHub Actions otomatis (`.github/workflows/eas-build.yml`) untuk build EAS Android APK dan publish ke GitHub Releases.
+  - Migrasi manajemen paket ke `pnpm` dengan `pnpm-lock.yaml`.
+
+### [v1.2.1] - 2026-11-14
+#### Added & Changed
+- Implementasi cache in-memory 5 menit untuk data akademik (KRS, Jadwal Kuliah, Nilai Transkrip).
+- Fitur Pull-to-Refresh untuk memaksa pembaruan data real-time.
+- Optimasi konsumsi data dan pengurangan beban request ke server kampus.
+
+### [v1.2.0] - 2026-11-13
+#### Added & Changed
+- Isolasi kredensial multi-modul (Portal Akademik, LMS Moodle, Layanan FST) di Secure Store.
+- Optimasi silent login dengan mekanisme interceptor yang lebih tangguh saat sesi habis.
+- Fitur pencarian mata kuliah pada modul LMS.
+
+### [v1.1.0] - 2026-11-12
+#### Added
+- Integrasi native LMS Moodle UIN Jakarta dengan autentikasi Google SSO.
+- Modul profil akademik dan perbaikan alur otentikasi login.
+
+### [v1.0.0] - 2026-11-10
+#### Initial Release
+- Rilis perdana Kudu (Kuliah Dulu): SSO Portal Akademik UIN Jakarta.
+- Fitur Jadwal Kuliah, Kartu Rencana Studi (KRS), Transkrip Nilai, dan Silent Session Recovery.

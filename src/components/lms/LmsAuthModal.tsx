@@ -23,7 +23,7 @@ interface LmsAuthModalProps {
 export function LmsAuthModal({ visible, onClose, onSuccess }: LmsAuthModalProps) {
   const [loading, setLoading] = useState(true);
   const [currentUrl, setCurrentUrl] = useState('');
-  const webViewRef = useRef<WebView>(null);
+  const webViewRef = useRef<any>(null);
 
   const handleMessage = async (event: WebViewMessageEvent) => {
     try {
@@ -117,15 +117,15 @@ export function LmsAuthModal({ visible, onClose, onSuccess }: LmsAuthModalProps)
               setLoading(false);
               webViewRef.current?.injectJavaScript(LMS_INJECTED_SCRIPT);
             }}
-            onError={e => {
+            onError={(e: any) => {
               console.warn('LMS WebView Error:', e.nativeEvent);
               setLoading(false);
             }}
-            onHttpError={e => {
+            onHttpError={(e: any) => {
               console.warn('LMS WebView HTTP Error:', e.nativeEvent);
               setLoading(false);
             }}
-            onNavigationStateChange={navState => {
+            onNavigationStateChange={(navState: any) => {
               setCurrentUrl(navState.url);
               if (
                 navState.url.includes('lms.uinjakarta.id') &&

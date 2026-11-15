@@ -15,6 +15,13 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "cache": {
+        "key": "kudu-preview-cache-v1",
+        "paths": [
+          "node_modules",
+          ".gradle"
+        ]
       }
     },
     "production": {

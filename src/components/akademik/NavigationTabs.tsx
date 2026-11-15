@@ -16,7 +16,7 @@ interface Props {
 }
 
 export function NavigationTabs({ tabs, activeTab, onSelect }: Props) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<any>(null);
 
   return (
     <View

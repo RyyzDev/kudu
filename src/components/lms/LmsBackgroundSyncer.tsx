@@ -17,7 +17,7 @@ interface LmsBackgroundSyncerProps {
 
 export const LmsBackgroundSyncer = forwardRef<LmsBackgroundSyncerRef, LmsBackgroundSyncerProps>(
   function LmsBackgroundSyncer({ syncKey, onSyncSuccess, onSessionExpired }, ref) {
-    const webViewRef = useRef<WebView>(null);
+    const webViewRef = useRef<any>(null);
     const pendingRequests = useRef<
       Map<string, { resolve: (html: string) => void; reject: (err: any) => void }>
     >(new Map());
