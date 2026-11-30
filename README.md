@@ -46,7 +46,11 @@ Saat ini, Kudu tersedia secara eksklusif untuk perangkat **Android** dalam forma
 
 Kamu tidak perlu melakukan *build* atau kompilasi kode sendiri untuk mencoba aplikasinya. Cukup unduh file APK terbaru yang telah di-generate oleh server Expo melalui tombol di bawah ini:
 
+<div align="center">
+  
 [![Download APK](https://img.shields.io/badge/Download%20APK%20Disini!-white?style=for-the-badge&logo=abdownloadmanager)](https://github.com/RyyzDev/kudu/releases/download/v1.4.3/KUliah-DUlu-v1.4.3-Alpha.apk)
+
+</div>
 
 **Langkah Instalasi APK:**
 1. Klik tombol **Download APK** di atas.
