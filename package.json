@@ -2,6 +2,7 @@
   "name": "kudu",
   "main": "expo-router/entry",
   "version": "1.4.0",
+  "packageManager": "pnpm@11.24.0",
   "dependencies": {
     "@expo/ui": "~58.0.28",
     "@expo/vector-icons": "^15.0.2",
