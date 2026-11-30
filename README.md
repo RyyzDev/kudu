@@ -4,16 +4,25 @@
   <table>
     <tr>
       <td align="center">
-        <b>Homepage Screen</b><br><br>
-        <img width="300" alt="Homepage Screen Visual" src="https://github.com/user-attachments/assets/125e9b74-85c4-4136-8381-260c5f37031c" />
+        <b>Homepage</b><br><br>
+        <img width="190" alt="Homepage Screen Visual" src="https://github.com/RyyzDev/kudu/releases/download/v1.4.3/homepage.jpeg" />
       </td>
       <td align="center">
-        <b>Academic Module Screen</b><br><br>
-        <img width="300" alt="Academic Module Screen Visual" src="https://github.com/user-attachments/assets/ddbec8a1-743c-4c48-b6cd-45819599e387" />
+        <b>Academic Module</b><br><br>
+        <img width="190" alt="Academic Module Screen Visual" src="https://github.com/RyyzDev/kudu/releases/download/v1.4.3/akademik.jpeg" />
+      </td>
+      <td align="center">
+        <b>E-Letter Module</b><br><br>
+        <img width="190" alt="E-Letter Module Screen Visual" src="https://github.com/RyyzDev/kudu/releases/download/v1.4.3/e-letter.jpeg" />
+      </td>
+      <td align="center">
+        <b>Layanan FST Module</b><br><br>
+        <img width="190" alt="Layanan FST Module Screen Visual" src="https://github.com/RyyzDev/kudu/releases/download/v1.4.3/threadzfst.jpeg" />
       </td>
     </tr>
   </table>
 </div>
+
 
 ## 📖 Latar Belakang
 
@@ -37,13 +46,7 @@ Saat ini, Kudu tersedia secara eksklusif untuk perangkat **Android** dalam forma
 
 Kamu tidak perlu melakukan *build* atau kompilasi kode sendiri untuk mencoba aplikasinya. Cukup unduh file APK terbaru yang telah di-generate oleh server Expo melalui tombol di bawah ini:
 
-<div align="center" style="margin: 20px 0;">
-  <a href="https://expo.dev/accounts/ryyzdev/projects/kudu/builds/077ead7b-ad88-4883-9ee7-41937c76bf6d" target="_blank" style="text-decoration: none;">
-    <div style="background-color: #000000; color: #ffffff; padding: 12px 24px; border-radius: 8px; display: inline-block; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 6px rgba(0,0,0,0.1); cursor: pointer;">
-      ⬇️ Download APK via Expo
-    </div>
-  </a>
-</div>
+[![Download APK](https://img.shields.io/badge/Download%20APK%20Disini!-white?style=for-the-badge&logo=abdownloadmanager)](https://github.com/RyyzDev/kudu/releases/download/v1.4.3/KUliah-DUlu-v1.4.3-Alpha.apk)
 
 **Langkah Instalasi APK:**
 1. Klik tombol **Download APK** di atas.
