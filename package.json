@@ -1,7 +1,7 @@
 {
   "name": "kudu",
   "main": "expo-router/entry",
-  "version": "1.4.0",
+  "version": "1.4.3",
   "packageManager": "pnpm@11.24.0",
   "dependencies": {
     "@expo/ui": "~58.0.28",
