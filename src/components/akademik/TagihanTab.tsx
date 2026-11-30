@@ -107,6 +107,14 @@ export function TagihanContent() {
         </ScrollView>
       </View>
 
+      {/* Catatan Keamanan Pembayaran */}
+      <View className="mx-4 mt-2 mb-1 bg-[#fef3c7] border-2 border-black rounded-xl border-b-[4px] border-r-[4px] px-3.5 py-2.5 flex-row items-center gap-2.5">
+        <Feather name="shield" size={16} color="#000" />
+        <Text className="flex-1 text-xs font-bold text-black leading-4">
+          untuk keamanan pembayaran, pastikan cek no tagihan langsung dari web resmi!
+        </Text>
+      </View>
+
       {fetchingData && !refreshing ? (
         <View className="flex-1 items-center justify-center py-20">
           <ActivityIndicator size="large" color="#1a1a2e" />

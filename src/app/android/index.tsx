@@ -1,8 +1,13 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, Platform, Linking, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, SafeAreaView, Platform, Linking, ScrollView, Alert } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
 import { Feather } from '@expo/vector-icons';
+
+const SUGGESTION_MAILTO = `mailto:fachriakbarkutubi@gmail.com?subject=${encodeURIComponent(
+  'Request Fitur New/Update'
+)}`;
 
 const services = [
   {
@@ -40,6 +45,7 @@ const services = [
 
 export default function HomeScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   const handleAkademikPress = async () => {
     const nim =
@@ -68,7 +74,7 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+      <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
         {/* Grid Tombol Layanan */}
         <View className="px-6 pt-6 gap-4">
           {services.map(svc => (
@@ -93,32 +99,67 @@ export default function HomeScreen() {
             </TouchableOpacity>
           ))}
         </View>
+      </ScrollView>
 
-        {/* Credits */}
-        <View className="px-6 pb-6 pt-6 items-center gap-3">
-          {/* Traktir Kopi Button */}
+      {/* Credits pinned at bottom above Android navigation bar */}
+      <View
+        className="px-6 pt-3 items-center gap-2.5 bg-[#f4f4f0]"
+        style={{ paddingBottom: insets.bottom + 12 }}
+      >
+        {/* Traktir Kopi (70%) + Kotak Saran (30%) */}
+        <View className="flex-row items-stretch gap-2.5 w-full">
           <TouchableOpacity
             onPress={() => Linking.openURL('https://trakteer.id/kyuka_ku/tip')}
-            className="flex-row items-center gap-2 bg-[#ff914d] border-2 border-black px-5 py-3 rounded-xl border-b-[4px] border-r-[4px] w-full justify-center"
+            style={{ flex: 7 }}
+            className="flex-row items-center justify-center gap-2 bg-[#ff914d] border-2 border-black px-3 py-3 rounded-xl border-b-[4px] border-r-[4px]"
             activeOpacity={0.8}
           >
-            <Text className="text-lg">☕</Text>
-            <Text className="font-black text-black uppercase tracking-wider text-sm">Traktir Kopi</Text>
-            <Text className="font-bold text-black/60 text-xs ml-1">untuk experience lebih baik</Text>
+            <Text className="text-base">☕</Text>
+            <View className="flex-shrink">
+              <Text className="font-black text-black uppercase tracking-wider text-xs" numberOfLines={1}>
+                Traktir Kopi
+              </Text>
+              <Text className="font-bold text-black/65 text-[10px]" numberOfLines={1}>
+                untuk experience lebih baik
+              </Text>
+            </View>
           </TouchableOpacity>
 
-          {/* Created by */}
           <TouchableOpacity
-            onPress={() => Linking.openURL('https://github.com/RyyzDev/')}
-            activeOpacity={0.7}
-            className="flex-row items-center gap-1.5"
+            onPress={() =>
+              Linking.openURL(SUGGESTION_MAILTO).catch(() => {
+                Alert.alert(
+                  'Aplikasi Email Tidak Ditemukan',
+                  'Kirim saran ke fachriakbarkutubi@gmail.com dengan subject "Request Fitur New/Update".'
+                );
+              })
+            }
+            style={{ flex: 3 }}
+            className="items-center justify-center bg-[#70d6ff] border-2 border-black px-1.5 py-2.5 rounded-xl border-b-[4px] border-r-[4px]"
+            activeOpacity={0.8}
           >
-            <Feather name="github" size={14} color="#555" />
-            <Text className="text-xs font-bold text-black/50">created by </Text>
-            <Text className="text-xs font-black text-black underline">RyyzDev</Text>
+            <Feather name="mail" size={16} color="#000" />
+            <Text
+              className="font-black text-black uppercase text-[10px] mt-0.5 text-center"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              Kotak Saran
+            </Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
+
+        {/* Created by */}
+        <TouchableOpacity
+          onPress={() => Linking.openURL('https://github.com/RyyzDev/')}
+          activeOpacity={0.7}
+          className="flex-row items-center gap-1.5"
+        >
+          <Feather name="github" size={14} color="#555" />
+          <Text className="text-xs font-bold text-black/50">created by </Text>
+          <Text className="text-xs font-black text-black underline">RyyzDev</Text>
+        </TouchableOpacity>
+      </View>
     </SafeAreaView>
   );
 }

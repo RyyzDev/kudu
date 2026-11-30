@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, ActivityIndicator, Alert, RefreshControl } from 'react-native';
+import { View, Text, FlatList, ActivityIndicator, Alert, RefreshControl, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
 import { Feather } from '@expo/vector-icons';
 import { getDataKRS, StudentProfile, KrsItem } from '../../services/akademik/krsService';
 
 export function KrsContent() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [profile, setProfile] = useState<StudentProfile | null>(null);
@@ -59,17 +61,40 @@ export function KrsContent() {
         />
       }
       ListHeaderComponent={
-        profile ? (
-          <View className="rounded-xl border-2 border-black bg-[#1a1a2e] border-b-[6px] border-r-[6px] p-4 mb-4">
-            <Text className="text-white font-black text-lg">{profile.nama}</Text>
-            <Text className="text-[#ffde59] text-sm font-bold">{profile.nim}</Text>
-            <Text className="text-white/70 text-xs mt-1">{profile.programStudi} • Sem {profile.semester}</Text>
-            <View className="flex-row items-center justify-between mt-3 border-t border-white/20 pt-3">
-              <Text className="text-white/70 text-xs">Max SKS: <Text className="text-[#c1ff72] font-black">{profile.maksimumSks}</Text></Text>
-              <Text className="text-white/70 text-xs">Total Diambil: <Text className="text-[#ffde59] font-black">{totalSks}</Text></Text>
+        <View className="mb-4 gap-3">
+          {profile ? (
+            <View className="rounded-xl border-2 border-black bg-[#1a1a2e] border-b-[6px] border-r-[6px] p-4">
+              <Text className="text-white font-black text-lg">{profile.nama}</Text>
+              <Text className="text-[#ffde59] text-sm font-bold">{profile.nim}</Text>
+              <Text className="text-white/70 text-xs mt-1">{profile.programStudi} • Sem {profile.semester}</Text>
+              <View className="flex-row items-center justify-between mt-3 border-t border-white/20 pt-3">
+                <Text className="text-white/70 text-xs">Max SKS: <Text className="text-[#c1ff72] font-black">{profile.maksimumSks}</Text></Text>
+                <Text className="text-white/70 text-xs">Total Diambil: <Text className="text-[#ffde59] font-black">{totalSks}</Text></Text>
+              </View>
             </View>
-          </View>
-        ) : undefined
+          ) : null}
+
+          <TouchableOpacity
+            onPress={() => router.push('/matkul-ditawarkan' as any)}
+            activeOpacity={0.8}
+            className="flex-row items-center justify-between rounded-xl border-2 border-black bg-[#70d6ff] border-b-[5px] border-r-[5px] px-4 py-3"
+          >
+            <View className="flex-row items-center gap-3 flex-1 pr-2">
+              <View className="w-9 h-9 rounded-lg bg-black items-center justify-center">
+                <Feather name="book-open" size={18} color="#ffde59" />
+              </View>
+              <View className="flex-1">
+                <Text className="font-black text-black text-xs uppercase tracking-wide">
+                  Informasi Matakuliah Ditawarkan
+                </Text>
+                <Text className="text-[11px] font-bold text-black/65">
+                  Lihat daftar kelas, dosen & kuota semester aktif
+                </Text>
+              </View>
+            </View>
+            <Feather name="arrow-right" size={18} color="#000" />
+          </TouchableOpacity>
+        </View>
       }
       renderItem={({ item }) => (
         <View className="rounded-xl border-2 border-black bg-white border-b-[5px] border-r-[5px] p-4">

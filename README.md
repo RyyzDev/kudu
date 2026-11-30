@@ -68,7 +68,7 @@ Aplikasi ini **tidak menggunakan backend atau server perantara**. Semua request 
 - **Styling**: NativeWind (Tailwind CSS)
 - **Scraping Engine**: `cheerio`
 - **Networking & Bridge**: Axios + Persistent WebView Bridge (Layanan FST & LMS SSO)
-- **File & Media**: `expo-file-system`, `expo-sharing`, `expo-image-picker`
+- **File & Media**: `expo-file-system`, `expo-sharing`, `expo-image-picker`, `expo-document-picker`
 - **Data Security**: `expo-secure-store`
 - **CI/CD & Builds**: Expo Application Services (EAS) + GitHub Actions automated workflow
 
@@ -124,15 +124,32 @@ npx expo start -c
 Kudu dirancang untuk terus berkembang menyesuaikan kebutuhan mahasiswa. Berikut adalah beberapa fitur dan proyeksi teknologi dalam agenda pengembangan:
 
 *   **📖 Integrasi Web LMS:** *(Selesai di v1.1.0)* Integrasi native Moodle UIN Jakarta dengan Google SSO, ringkasan tugas & deadline, serta daftar mata kuliah.
-*   **🏛️ Integrasi Web Layanan FST:** *(Selesai di v1.3.0)* Feed sosial media FST, filter Mengikuti/Untuk Anda, pembuatan postingan media galeri, komentar, like, pencarian civitas, dan halaman profil pengguna.
+*   **🏛️ Integrasi Web Layanan FST:** *(Selesai)* Feed sosial media FST (ThreadzFST), filter Mengikuti/Untuk Anda, postingan media galeri, komentar, like, pencarian civitas, profil pengguna, serta Pembubuhan TTD Digital & Document Integrity native lengkap dengan preview & unduh PDF.
 *   **📄 Integrasi E-Letter PDF Viewer:** *(Selesai di v1.3.0)* Pratinjau langsung berkas surat PDF dan unduh ke penyimpanan lokal.
+*   **📚 Informasi Matakuliah Ditawarkan:** *(Selesai)* Daftar kelas semester aktif per program studi, filter Wajib/Pilihan, pencarian cepat, dan detail kelas langsung dari tab KRS.
 *   **📱 Implementasi Widget Android:** Pengalaman akses cepat (*at-a-glance*) melalui Home Screen HP untuk melihat jadwal kuliah hari ini tanpa perlu membuka aplikasi.
-*   **🤖 Automasi Agentic AI untuk WAR KRS:** Pemanfaatan *agentic automation* pintar untuk membantu mahasiswa dalam proses pemilihan/pengambilan mata kuliah (KRS) dengan lebih presisi, efisien, dan otomatis.
+*   **🤖 Automasi Agentic AI untuk WAR KRS:** *(Segera Hadir)* Pemanfaatan *agentic automation* pintar untuk membantu mahasiswa dalam proses pemilihan/pengambilan mata kuliah (KRS) dengan lebih presisi, efisien, dan otomatis.
 *   **🚀 Peningkatan Berkelanjutan:** Optimasi performa, caching cerdas, dan antarmuka Neobrutalisme yang responsif.
 
 ---
 
 ## 📝 Catatan Rilis & Changelog
+
+### [v1.4.0] - 2026-11-30
+#### Added
+- **Layanan FST — Pembubuhan TTD Digital (Document Integrity)**:
+  - Integrasi native daftar dokumen (`src/app/layanan-fst-ttd.tsx`), upload & pengaturan posisi TTD interaktif di PDF (`src/app/layanan-fst-ttd-create.tsx`), detail dokumen (`src/app/layanan-fst-ttd-detail.tsx`), countersign (`src/app/layanan-fst-ttd-countersign.tsx`), dan verifikasi PDF.
+  - Pratinjau (preview) PDF langsung di dalam aplikasi sebelum unduh/bagikan untuk PDF aktif maupun seluruh versi pada History Versi melalui komponen reusable `PdfPreviewModal` dan WebView bridge biner base64.
+- **Akademik — Informasi Matakuliah Ditawarkan & Catatan Keamanan Tagihan**:
+  - Tombol **Informasi Matakuliah Ditawarkan** di bawah kartu profil pada tab KRS menuju halaman khusus (`src/app/matkul-ditawarkan.tsx`) lengkap dengan picker Program Studi, pencarian matkul/kode/dosen/kelas, filter Wajib/Pilihan (`W`/`P`), accordion Paket Semester, modal detail kelas, pull-to-refresh, dan cache 5 menit.
+  - Tombol floating **Agentic AI War KRS** di pojok kanan bawah halaman Matakuliah Ditawarkan menuju halaman preview (`src/app/agentic-war-krs.tsx`) dengan overlay `PoliceLineOverlay` *Segera Hadir*.
+  - Banner catatan keamanan pembayaran pada tab Tagihan untuk memastikan pengecekan nomor tagihan langsung dari web resmi.
+- **Beranda, Kotak Saran & Dukungan**:
+  - Footer beranda dipin di atas panel navigasi Android dan dipecah 70% **Traktir Kopi** + 30% **Kotak Saran** (membuka app email ke `fachriakbarkutubi@gmail.com` dengan subject `Request Fitur New/Update`).
+  - Popup dukungan bintang GitHub (`GitHubStarModal`) setiap kelipatan 5x aplikasi dibuka menuju repositori `https://github.com/RyyzDev/kudu`.
+
+#### Fixed
+- **Timeout Detail Dokumen Layanan FST**: Memindahkan `LayananFstBackgroundSyncer` ke root layout (`LayananFstGlobalBridge` di `src/app/_layout.tsx`) di luar `<Stack>` agar Android `react-native-screens` tidak men-detach `WebView` dari Window saat membuka halaman turunan.
 
 ### [v1.3.0] - 2026-11-15
 #### Added

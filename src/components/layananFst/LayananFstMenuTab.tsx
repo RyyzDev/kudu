@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Image, Alert, Linking } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { SosmedUserProfile } from '../../services/layananFst/layananFstTypes';
 
@@ -14,6 +15,8 @@ export function LayananFstMenuTab({
   onLogout,
   contentPaddingBottom,
 }: LayananFstMenuTabProps) {
+  const router = useRouter();
+
   const serviceItems = [
     {
       icon: 'file-text',
@@ -22,6 +25,7 @@ export function LayananFstMenuTab({
       badgeColor: '#c1ff72',
       desc: 'Verifikasi integritas dokumen dan tanda tangan digital QR Code fakultas.',
       url: 'https://layanan-fst.uinjakarta.id/document-integrity',
+      nativeRoute: '/layanan-fst-ttd',
     },
     {
       icon: 'award',
@@ -115,6 +119,10 @@ export function LayananFstMenuTab({
             key={idx}
             activeOpacity={0.8}
             onPress={() => {
+              if (svc.nativeRoute) {
+                router.push(svc.nativeRoute as any);
+                return;
+              }
               Alert.alert(
                 svc.title,
                 `${svc.desc}\n\nBuka halaman web ${svc.url}?`,
@@ -141,7 +149,7 @@ export function LayananFstMenuTab({
                   <Text className="font-black text-black text-sm">{svc.title}</Text>
                 </View>
               </View>
-              <Feather name="arrow-up-right" size={18} color="#000" />
+              <Feather name={svc.nativeRoute ? "arrow-right" : "arrow-up-right"} size={18} color="#000" />
             </View>
             <Text className="text-black/60 text-xs font-medium mt-2 leading-4">{svc.desc}</Text>
           </TouchableOpacity>

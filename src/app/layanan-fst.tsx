@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { View, ActivityIndicator, Text, Share, Alert } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
@@ -9,7 +9,6 @@ import {
   deleteSosmedPost,
   toggleFollowUser,
   invalidateSosmedCache,
-  setLayananFstBridge,
 } from '../services/layananFst/layananFstSosmedService';
 import {
   initLayananFstCookies,
@@ -31,26 +30,15 @@ import { LayananFstMenuTab } from '../components/layananFst/LayananFstMenuTab';
 import { LayananFstLoginGate } from '../components/layananFst/LayananFstLoginGate';
 import { LayananFstUserSearchModal } from '../components/layananFst/LayananFstUserSearchModal';
 import {
-  LayananFstBackgroundSyncer,
-  LayananFstBackgroundSyncerRef,
+  activateLayananFstBridge,
+  clearLayananFstBridgeCallbacks,
+  setLayananFstAuthVisible,
+  reloadLayananFstBridge,
 } from '../components/layananFst/LayananFstBackgroundSyncer';
 
 export default function LayananFSTScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const syncerRef = useRef<LayananFstBackgroundSyncerRef | null>(null);
-
-  const setSyncerRef = useCallback((instance: LayananFstBackgroundSyncerRef | null) => {
-    syncerRef.current = instance;
-    setLayananFstBridge(
-      instance
-        ? {
-            request: instance.request,
-            uploadPost: instance.uploadPost,
-          }
-        : null
-    );
-  }, []);
 
   const [activeTab, setActiveTab] = useState<LayananFstTab>('sosmed');
   const [sosmedFilter, setSosmedFilter] = useState<'all' | 'following'>('all');
@@ -66,11 +54,13 @@ export default function LayananFSTScreen() {
   const [csrfToken, setCsrfToken] = useState('');
 
   // Modals
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
 
   useEffect(() => {
     checkAuthAndLoad();
+    return () => {
+      clearLayananFstBridgeCallbacks();
+    };
   }, []);
 
   useFocusEffect(
@@ -96,6 +86,15 @@ export default function LayananFSTScreen() {
   const checkAuthAndLoad = async () => {
     setLoading(true);
     try {
+      await activateLayananFstBridge({
+        onAuthSuccess: () => {
+          setIsLoggedIn(true);
+          loadFeed(true);
+        },
+        onSessionExpired: () => {
+          setIsLoggedIn(false);
+        },
+      });
       await initLayananFstCookies();
       const authed = isLayananFstLoggedIn();
       setIsLoggedIn(authed);
@@ -220,7 +219,7 @@ export default function LayananFSTScreen() {
           setIsLoggedIn(false);
           setPosts([]);
           setCurrentUser(undefined);
-          syncerRef.current?.reload();
+          reloadLayananFstBridge();
         },
       },
     ]);
@@ -251,7 +250,7 @@ export default function LayananFSTScreen() {
         </View>
       ) : !isLoggedIn ? (
         /* Login Gate when not authenticated */
-        <LayananFstLoginGate onLoginPress={() => setShowAuthModal(true)} />
+        <LayananFstLoginGate onLoginPress={() => setLayananFstAuthVisible(true)} />
       ) : activeTab === 'marketplace' ? (
         /* Tab 2: Marketplace */
         <LayananFstMarketplaceTab
@@ -292,21 +291,6 @@ export default function LayananFSTScreen() {
           contentPaddingBottom={contentPaddingBottom}
         />
       )}
-
-      {/* Persistent WebView syncer & Auth overlay */}
-      <LayananFstBackgroundSyncer
-        ref={setSyncerRef}
-        authVisible={showAuthModal}
-        onCloseAuth={() => setShowAuthModal(false)}
-        onAuthSuccess={() => {
-          setIsLoggedIn(true);
-          setShowAuthModal(false);
-          loadFeed(true);
-        }}
-        onSessionExpired={() => {
-          setIsLoggedIn(false);
-        }}
-      />
 
       <LayananFstUserSearchModal
         visible={showSearchModal}

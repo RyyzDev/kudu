@@ -17,6 +17,7 @@ export interface LayananFstBridgeRequestOptions {
   method?: string;
   headers?: Record<string, string>;
   body?: string;
+  responseType?: 'text' | 'base64';
 }
 
 export interface LayananFstBridgeResponse {
@@ -24,6 +25,8 @@ export interface LayananFstBridgeResponse {
   ok: boolean;
   text: string;
   data?: any;
+  contentType?: string;
+  contentDisposition?: string;
 }
 
 export type LayananFstBridgeRequest = (
@@ -56,18 +59,26 @@ export function setLayananFstBridge(
   _bridgeUpload = bridge?.uploadPost ? bridge.uploadPost : null;
 }
 
-async function fetchLayananFstHtml(url: string): Promise<string> {
+export async function fetchLayananFstHtml(url: string): Promise<string> {
   let html = '';
+
   if (_bridgeRequest) {
+    console.log(`[FST-HTML] Bridge request → ${url}`);
+    const startMs = Date.now();
     const res = await _bridgeRequest(url, { method: 'GET' });
+    const elapsed = Date.now() - startMs;
     if (res && res.text) {
       html = res.text;
+      console.log(`[FST-HTML] Bridge OK: ${url} (${elapsed}ms, ${html.length} chars)`);
     } else {
+      console.warn(`[FST-HTML] Bridge empty response: ${url} (${elapsed}ms)`);
       throw new Error('Gagal mengambil data dari Layanan FST');
     }
   } else {
+    console.log(`[FST-HTML] No bridge, using axios → ${url}`);
     const response = await layananFstApi.get(url);
-    html = response.data;
+    html = typeof response.data === 'string' ? response.data : JSON.stringify(response.data);
+    console.log(`[FST-HTML] Axios OK: ${url} (${html.length} chars)`);
   }
 
   // Cek apakah server me-redirect ke halaman login (khusus jika bukan fallback publik)
@@ -83,6 +94,27 @@ async function fetchLayananFstHtml(url: string): Promise<string> {
   }
 
   return html;
+}
+
+export async function fetchLayananFstBinary(url: string): Promise<LayananFstBridgeResponse> {
+  if (!_bridgeRequest) {
+    throw new Error('Koneksi Layanan FST belum siap. Silakan kembali dan coba lagi.');
+  }
+  const res = await _bridgeRequest(url, {
+    method: 'GET',
+    responseType: 'base64',
+    headers: { Accept: 'application/pdf,*/*' },
+  });
+  const ct = (res.contentType || '').toLowerCase();
+  if (
+    ct.includes('text/html') &&
+    res.text.includes('name="email"') &&
+    res.text.includes('cf-turnstile')
+  ) {
+    await setLayananFstLoggedIn(false);
+    throw new Error('Sesi Layanan FST telah kedaluwarsa. Silakan masuk kembali.');
+  }
+  return res;
 }
 
 // ============================================================================
