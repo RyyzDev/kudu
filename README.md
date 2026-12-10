@@ -1,6 +1,8 @@
 # Kudu - Kuliah Dulu
 
 <div align="center">
+  <img width="400" height="200" alt="Trakteer Leaderboard" src="https://github.com/RyyzDev/kudu/releases/download/v1.4.3/leaderboardtrakteer.png" />
+  <br><br>
   <table>
     <tr>
       <td align="center">
